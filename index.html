@@ -148,33 +148,6 @@ html.go .msg,html.go .card{opacity:1;transform:none}
 }
 @media (max-width:999px){.tiles i:nth-child(n+25){display:none}}
 
-/* ===== news: marks-house strip x goodpatch cards ===== */
-.news{display:flex;flex-direction:column;background:var(--gray)}
-.news-h{background:var(--deep);color:#fff;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.news-h h2{font-family:var(--round);font-weight:900;font-size:34px;letter-spacing:.02em;line-height:1}
-.ghost{border:1px solid rgba(255,255,255,.75);padding:7px 14px;font-size:14px;display:inline-flex;gap:10px;align-items:center;border-radius:999px;transition:background .2s,color .2s}
-.ghost:hover{background:#fff;color:var(--deep)}
-.n-arrows{display:none;gap:18px;color:#fff}
-.n-arrows button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.6);color:#fff;font-size:18px}
-.n-arrows button:hover{background:#fff;color:var(--deep)}
-.n-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:22px 20px;flex:1}
-.n-track::-webkit-scrollbar{display:none}
-.nc{flex:none;width:min(80vw,350px);background:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;scroll-snap-align:start;min-height:390px;transition:transform .35s var(--ease),box-shadow .35s}
-.nc:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(11,102,214,.16)}
-.nimg{height:170px;border-radius:14px;background-size:cover;background-position:center;position:relative}
-.nimg span{position:absolute;left:10px;top:10px;font-size:11.5px;background:rgba(255,255,255,.92);padding:1px 10px;border-radius:999px;color:var(--blue);font-weight:700}
-.nc h3{font-weight:500;font-size:15px;color:var(--ink);margin-top:16px;line-height:1.8}
-.nc time{font-size:13px;color:#8895a8;margin-top:8px;display:block}
-.nfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:20px}
-.tag{border:1px solid var(--blue);color:var(--blue);font-size:12.5px;font-weight:700;padding:2px 14px;border-radius:999px}
-@media (min-width:1000px){
-  .news{flex-direction:row}
-  .news-h{flex:none;width:clamp(170px,14vw,210px);flex-direction:column;align-items:flex-start;padding:34px 22px;justify-content:flex-start;gap:20px}
-  .n-arrows{display:flex;margin-top:auto}
-  .n-track{padding:30px 24px}
-  .nc{width:clamp(300px,25vw,360px)}
-}
-
 /* ===== common ===== */
 .sec{padding:84px 0}
 .tagp{display:inline-block;font-family:var(--round);font-weight:800;font-size:13px;color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:3px 16px;letter-spacing:.04em}
@@ -182,6 +155,30 @@ html.go .msg,html.go .card{opacity:1;transform:none}
 .h2 b{color:var(--blue);font-weight:900}
 .vd{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:14px;margin-top:20px}
 .fine{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
+
+/* ===== company facts / outline / locations ===== */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;max-width:640px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+.stats div{padding:14px 6px;text-align:center}
+.stats div+div{border-left:1px solid rgba(255,255,255,.28)}
+.stats dt{font-size:12px;color:#cfe3ff}
+.stats dd{font-weight:900;font-size:clamp(18px,4.8vw,26px);line-height:1.5}
+.stats dd small{display:block;font-size:11px;font-weight:500;color:#cfe3ff}
+.company{background:#fff}
+.outline{margin-top:34px;border-top:2px solid var(--blue)}
+.outline div{display:grid;gap:2px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.outline dt{font-weight:900;font-size:14px;color:var(--blue)}
+.outline dd{font-size:15px}
+.pend{display:inline-block;font-size:11.5px;font-weight:700;color:#7a5200;background:#fff0c7;border-radius:999px;padding:0 10px;margin-left:8px;white-space:nowrap}
+@media (min-width:760px){.outline div{grid-template-columns:200px 1fr;gap:20px}}
+.locs{display:grid;gap:14px;margin-top:34px}
+.loc{background:#fff;border-radius:22px;padding:20px}
+.loc.hq{background:var(--deep);color:#fff}
+.loc h3{font-size:17px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.loc h3 span{font-size:11.5px;border:1px solid currentColor;border-radius:999px;padding:0 10px;color:var(--blue);white-space:nowrap}
+.loc.hq h3 span{color:#cfe3ff}
+.loc p{font-size:13.5px;margin-top:8px;line-height:1.8}
+@media (min-width:760px){.locs{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.locs{grid-template-columns:repeat(3,1fr)}}
 
 /* ===== service ===== */
 .service{position:relative;overflow:hidden;background:var(--gray)}
@@ -236,11 +233,7 @@ html.go .msg,html.go .card{opacity:1;transform:none}
 .tel a.num{font-family:var(--round);font-weight:900;font-size:clamp(28px,6vw,42px);letter-spacing:.03em}
 .tel p{font-size:13px;opacity:.85}
 @media (min-width:900px){
-  .facts{grid-template-columns:repeat(4,1fr)}
-  .fx.price{grid-column:1/3}
-  .fx.free{grid-column:3}
-  .fx.ar{grid-column:4}
-  .fx.tel{grid-column:1/5}
+  .facts{grid-template-columns:1fr 1fr}
 }
 
 /* ===== about (blue, circle photos) ===== */
@@ -333,6 +326,14 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
   html.js .rv,html.js .giant .ln,html.js .msg,html.js .card,html.js .tiles i{opacity:1!important;transform:none!important;transition:none!important}
   .hero h1 .em path,.smilearc path{stroke-dashoffset:0!important;transition:none!important}
 }
+/* 2026-12 layout fixes */
+@media (min-width:1000px){.row{align-items:start}.giant{margin-top:12px;font-size:clamp(56px,6.4vw,112px)}.hero{padding-top:calc(var(--hh) + 20px)}.row{margin-top:26px}}
+@media (max-width:599px){.giant2{font-size:11vw}.wide a{font-size:13.5px;padding-inline:14px}}
+/* phrase-unit line breaks */
+.nb{display:inline-block}
+p,h1,h2,h3,dd{line-break:strict}
+
+@media (min-width:1000px){.hero .lead{max-width:40em}}
 </style>
 </head>
 <body>
@@ -357,17 +358,16 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
   </a>
   <div class="hd-r">
     <nav class="nav2" aria-label="メインメニュー">
-      <div class="sub"><a href="#service">個人のお客様</a><a href="#service">法人のお客様</a><a href="#news">お知らせ</a></div>
-      <div class="main"><a href="#about">会社情報</a><a href="#service">サービス</a><a href="#news">ニュース</a><a href="#recruit">採用情報</a></div>
+      <div class="main"><a href="#company">会社概要</a><a href="#service">事業内容</a><a href="#locations">拠点紹介</a><a href="#recruit">採用情報</a></div>
     </nav>
     <a class="sq" href="#footer">お問い合わせ</a>
     <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
 </header>
 <div class="menu" id="menu" aria-hidden="true">
-  <a href="#about">会社情報 <small>COMPANY</small></a>
-  <a href="#service">サービス <small>SERVICE</small></a>
-  <a href="#news">ニュース <small>NEWS</small></a>
+  <a href="#company">会社概要 <small>COMPANY</small></a>
+  <a href="#service">事業内容 <small>SERVICE</small></a>
+  <a href="#locations">拠点紹介 <small>LOCATIONS</small></a>
   <a href="#recruit">採用情報 <small>RECRUIT</small></a>
   <a href="#footer">お問い合わせ <small>CONTACT</small></a>
 </div>
@@ -385,19 +385,14 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
     <div class="row">
       <div class="msg">
         <div class="eyebrow">GOOD FACE GROUP</div>
-        <h1 id="h1">くらしの「困った」を、<span class="em">いい顔<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M 4 6 Q 100 22 196 6"/></svg></span>に。</h1>
-        <p class="lead">不用品の回収から、遺品整理、法人・店舗のお困りごとまで。相談の入口をひとつにして、大阪・兵庫を中心に対応します。</p>
-        <div class="navi" id="navi">
-          <h2>いま、何にお困りですか？</h2>
-          <div class="chips" role="group" aria-label="お困りごとから事業を探す">
-            <button class="chip" type="button" data-key="1">片付け・不用品</button>
-            <button class="chip" type="button" data-key="2">実家・遺品・生前整理</button>
-            <button class="chip" type="button" data-key="3">ゴミ屋敷・特殊清掃</button>
-            <button class="chip" type="button" data-key="4">引っ越し・清掃</button>
-            <button class="chip" type="button" data-key="5">法人・店舗・リフォーム</button>
-          </div>
-        </div>
-        <a class="pill-w" href="#footer">ご相談・お問い合わせ <i class="ci">→</i></a>
+        <h1 id="h1"><span class="nb">くらしの「困った」を、</span><span class="nb"><span class="em">いい顔<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M 4 6 Q 100 22 196 6"/></svg></span>に。</span></h1>
+        <p class="lead"><span class="nb">大阪市城東区に</span><span class="nb">本社を置く、</span><span class="nb">株式会社Good Face Group。</span><br class="pcbr"><span class="nb">不用品回収や</span><span class="nb">遺品整理などの</span><span class="nb">「オールサポート大阪」を</span><span class="nb">運営しています。</span></p>
+        <dl class="stats">
+          <div><dt>設立</dt><dd>2011年<small>平成23年10月</small></dd></div>
+          <div><dt>本社</dt><dd>大阪市<small>城東区関目</small></dd></div>
+          <div><dt>掲載拠点</dt><dd>9か所<small>直営以外を含む</small></dd></div>
+        </dl>
+        <a class="pill-w" href="#company">会社概要を見る <i class="ci">→</i></a>
       </div>
 
       <div class="card" id="card" aria-roledescription="carousel" aria-label="サービス紹介">
@@ -408,8 +403,8 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
         </div>
         <div>
           <span class="tg" id="sNo">01 / 03</span>
-          <h3 id="sTitle">ご家族の想いに、寄り添う整理</h3>
-          <p id="sText">残す物と手放す物を、ご家族のペースで。遠方のご家族からのご相談にも対応します。</p>
+          <h3 id="sTitle"><span class="nb">ご家族の想いに、</span><span class="nb">寄り添う整理</span></h3>
+          <p id="sText"><span class="nb">残す物と</span><span class="nb">手放す物を、</span><span class="nb">ご家族の</span><span class="nb">お気持ちを</span><span class="nb">伺いながら</span><span class="nb">整理します。</span></p>
         </div>
         <div class="ctrl">
           <button type="button" id="sPrev" aria-label="前のスライド">‹</button>
@@ -422,18 +417,21 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
   </div>
 </section>
 
-<!-- ===== news ===== -->
-<section class="news" id="news" aria-label="ニュース">
-  <div class="news-h">
-    <h2>NEWS</h2>
-    <a class="ghost" href="#news">一覧はこちら <span>→</span></a>
-    <div class="n-arrows"><button type="button" id="nPrev" aria-label="前へ">‹</button><button type="button" id="nNext" aria-label="次へ">›</button></div>
-  </div>
-  <div class="n-track" id="nTrack">
-    <article class="nc"><div class="nimg" style="background-image:url(assets/poster2.jpg)"><span>見本</span></div><h3>お知らせの見出しがここに入ります。2行〜3行程度の文章を想定しています。</h3><time>0000/00/00</time><div class="nfoot"><span class="tag">お知らせ</span><i class="ci">→</i></div></article>
-    <article class="nc"><div class="nimg" style="background-image:url(assets/poster1.jpg)"><span>見本</span></div><h3>サービスや対応エリアの案内が入ります。写真は掲載許可のあるものに差し替えます。</h3><time>0000/00/00</time><div class="nfoot"><span class="tag">お知らせ</span><i class="ci">→</i></div></article>
-    <article class="nc"><div class="nimg" style="background-image:linear-gradient(135deg,#2d7be0,#8fd4ff)"><span>見本</span></div><h3>採用や営業時間のご案内が入ります。</h3><time>0000/00/00</time><div class="nfoot"><span class="tag">採用</span><i class="ci">→</i></div></article>
-    <article class="nc"><div class="nimg" style="background-image:linear-gradient(135deg,#08397a,#5ca8ff)"><span>見本</span></div><h3>メディア掲載や取り組みの紹介が入ります。</h3><time>0000/00/00</time><div class="nfoot"><span class="tag">お知らせ</span><i class="ci">→</i></div></article>
+<!-- ===== company ===== -->
+<section class="sec company" id="company">
+  <div class="wrap">
+    <span class="tagp rv">Company</span>
+    <h2 class="h2 rv">どんな会社かを、<br><b>はっきりと。</b></h2>
+    <dl class="outline rv">
+      <div><dt>会社名</dt><dd>株式会社Good Face Group</dd></div>
+      <div><dt>本社</dt><dd>〒536-0008 大阪市城東区関目1-9-24</dd></div>
+      <div><dt>設立</dt><dd>平成23年（2011年）10月11日</dd></div>
+      <div><dt>代表者</dt><dd>代表取締役 神田 真琴<span class="pend">確認中</span></dd></div>
+      <div><dt>電話・FAX</dt><dd>TEL 06-6180-8510 ／ FAX 06-6180-8520</dd></div>
+      <div><dt>受付時間</dt><dd>9:00〜20:00・年中無休</dd></div>
+      <div><dt>運営サービス</dt><dd>オールサポート大阪</dd></div>
+      <div><dt>許可・届出</dt><dd><span class="nb">古物商・</span><span class="nb">産業廃棄物収集運搬業の</span><span class="nb">番号を掲載</span><span class="pend">許可証の確認後</span></dd></div>
+    </dl>
   </div>
 </section>
 
@@ -441,7 +439,7 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
 <section class="sec service" id="service">
   <div class="ghostw" aria-hidden="true">SERVICE</div>
   <div class="wrap">
-    <span class="tagp rv">Service</span>
+    <span class="tagp rv">Service ／ オールサポート大阪</span>
     <h2 class="h2 rv">困りごとの入口を、<br><b>ひとつに。</b></h2>
     <div class="intro">
       <div class="diagram rv" role="img" aria-label="個人のお客様と法人のお客様、ふたつのお困りごとに対応するワンストップサービスの図">
@@ -451,65 +449,66 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
         <div class="c2 b">法人の<br>お客様</div>
       </div>
       <div class="rv">
-        <p class="t">不用品の回収から、遺品整理、法人・店舗のお困りごとまで。ご相談の内容に合わせて、ひとつの窓口から対応します。まずは、何に困っているのかをお聞かせください。</p>
-        <a class="vd" href="#service">サービス一覧はこちら <i class="ci">→</i></a>
+        <p class="t"><span class="nb">不用品の回収から、</span><span class="nb">遺品整理、</span><span class="nb">法人・店舗の</span><span class="nb">お困りごとまで。</span><span class="nb">ご相談の内容に</span><span class="nb">合わせて、</span><span class="nb">ひとつの窓口から</span><span class="nb">対応します。</span><span class="nb">まずは、</span><span class="nb">何に困っているのかを</span><span class="nb">お聞かせください。</span></p>
+        <a class="vd" href="#works">サービス一覧はこちら <i class="ci">→</i></a>
       </div>
     </div>
 
     <div class="works" id="works">
       <article class="wk rv" data-key="1">
         <div class="vis"><span class="no">01</span><div class="orb"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 34l34-16 34 16v36L50 86 16 70z"/><path d="M16 34l34 16 34-16M50 50v36"/></svg></div></div>
-        <div class="tx"><div class="pills"><span>不用品回収</span><span>丸ごと片付け</span><span>高価買取</span></div><h3>不用品回収・丸ごと片付け</h3><p>いらない物の回収から、部屋まるごとの片付けまで。価値のある物は、買取でお返しできる場合があります。</p><a class="vd" href="#footer">くわしく相談する <i class="ci">→</i></a></div>
+        <div class="tx"><div class="pills"><span>不用品回収</span><span>丸ごと片付け</span><span>高価買取</span></div><h3><span class="nb">不用品回収・</span><span class="nb">丸ごと片付け</span></h3><p><span class="nb">いらない物の回収から、</span><span class="nb">部屋まるごとの</span><span class="nb">片付けまで。</span><span class="nb">価値のある物は、</span><span class="nb">買取で</span><span class="nb">お返しできる</span><span class="nb">場合があります。</span></p><a class="vd" href="#footer">くわしく相談する <i class="ci">→</i></a></div>
       </article>
       <article class="wk rv" data-key="2">
         <div class="vis"><span class="no">02</span><div class="orb"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 48L50 16l36 32v36H14z"/><path d="M50 74C34 62 32 52 40 48c5-2 9 1 10 5 1-4 5-7 10-5 8 4 6 14-10 26z"/></svg></div></div>
-        <div class="tx"><div class="pills"><span>遺品整理</span><span>生前整理</span></div><h3>遺品整理・生前整理</h3><p>ご家族の想いに寄り添いながら、残す物と手放す物を整理します。遠方のご家族からのご相談にも対応します。</p><a class="vd" href="#footer">くわしく相談する <i class="ci">→</i></a></div>
+        <div class="tx"><div class="pills"><span>遺品整理</span><span>生前整理</span></div><h3><span class="nb">遺品整理・</span><span class="nb">生前整理</span></h3><p><span class="nb">ご家族の想いに</span><span class="nb">寄り添いながら、</span><span class="nb">残す物と</span><span class="nb">手放す物を</span><span class="nb">整理します。</span></p><a class="vd" href="#footer">くわしく相談する <i class="ci">→</i></a></div>
       </article>
       <article class="wk rv" data-key="3">
         <div class="vis"><span class="no">03</span><div class="orb"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/><path d="M78 60l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M24 62l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></div></div>
-        <div class="tx"><div class="pills"><span>ゴミ屋敷・汚部屋</span><span>特殊清掃</span></div><h3>ゴミ屋敷・汚部屋・特殊清掃</h3><p>ひとりでは手をつけにくいお部屋を、状況を伺いながら片付け、清掃します。まずは状況のご相談から。</p><a class="vd" href="#footer">くわしく相談する <i class="ci">→</i></a></div>
+        <div class="tx"><div class="pills"><span>ゴミ屋敷・汚部屋</span><span>特殊清掃</span></div><h3><span class="nb">ゴミ屋敷・</span><span class="nb">汚部屋・</span><span class="nb">特殊清掃</span></h3><p><span class="nb">ひとりでは</span><span class="nb">手をつけにくい</span><span class="nb">お部屋を、</span><span class="nb">状況を伺いながら</span><span class="nb">片付け、</span><span class="nb">清掃します。</span><span class="nb">まずは状況のご相談から。</span></p><a class="vd" href="#footer">くわしく相談する <i class="ci">→</i></a></div>
       </article>
       <article class="wk rv" data-key="4">
         <div class="vis"><span class="no">04</span><div class="orb"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 34h46v34H10zM56 46h20l14 14v8H56z"/><circle cx="28" cy="72" r="7"/><circle cx="72" cy="72" r="7"/></svg></div></div>
-        <div class="tx"><div class="pills"><span>お引っ越し</span><span>ハウスクリーニング</span></div><h3>お引っ越し・ハウスクリーニング</h3><p>引っ越しの荷造りや搬出、住まいの清掃。片付けとあわせて、ひとつの窓口でご相談いただけます。</p><a class="vd" href="#footer">くわしく相談する <i class="ci">→</i></a></div>
+        <div class="tx"><div class="pills"><span>お引っ越し</span><span>ハウスクリーニング</span></div><h3><span class="nb">お引っ越し・</span><span class="nb">ハウスクリーニング</span></h3><p><span class="nb">引っ越しの</span><span class="nb">荷造りや搬出、</span><span class="nb">住まいの清掃。</span><span class="nb">片付けとあわせて、</span><span class="nb">ひとつの窓口で</span><span class="nb">ご相談いただけます。</span></p><a class="vd" href="#footer">くわしく相談する <i class="ci">→</i></a></div>
       </article>
       <article class="wk rv" data-key="5">
         <div class="vis"><span class="no">05</span><div class="orb"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 86V24h40v62M62 44h18v42M12 86h76"/><path d="M32 36h6M46 36h6M32 50h6M46 50h6M32 64h6M46 64h6"/></svg></div></div>
-        <div class="tx"><div class="pills"><span>法人サービス</span><span>リフォーム・解体</span></div><h3>法人サービス・リフォーム・解体</h3><p>店舗やオフィスの片付け、原状回復、リフォームや解体。法人のお困りごとも、お聞かせください。</p><a class="vd" href="#footer">くわしく相談する <i class="ci">→</i></a></div>
+        <div class="tx"><div class="pills"><span>法人サービス</span><span>リフォーム・解体</span></div><h3><span class="nb">法人サービス・</span><span class="nb">リフォーム・</span><span class="nb">解体</span></h3><p><span class="nb">店舗やオフィスの</span><span class="nb">片付け、</span><span class="nb">原状回復、</span><span class="nb">リフォームや解体。</span><span class="nb">法人の</span><span class="nb">お困りごとも、</span><span class="nb">お聞かせください。</span></p><a class="vd" href="#footer">くわしく相談する <i class="ci">→</i></a></div>
       </article>
     </div>
 
     <div class="facts">
-      <article class="fx price rv">
-        <span class="tagp">Price guide</span>
-        <h3 style="margin-top:10px">荷物の量から、費用の目安を。</h3>
-        <div class="opts" role="group" aria-label="荷物の量を選ぶ">
-          <button class="opt" type="button" data-k="0" aria-pressed="true">少しの片付け</button>
-          <button class="opt" type="button" data-k="1" aria-pressed="false">1R・1K</button>
-          <button class="opt" type="button" data-k="2" aria-pressed="false">1DK・1LDK</button>
-          <button class="opt" type="button" data-k="3" aria-pressed="false">2K・2DK</button>
-          <button class="opt" type="button" data-k="4" aria-pressed="false">それ以上</button>
-        </div>
-        <div class="res" aria-live="polite"><span id="rName">お手軽パック</span><b id="rPrice">9,680円〜</b></div>
-        <p class="fine">既存サイトに掲載の定額パック（通常価格）をもとにした目安です。荷物の量や現場の状況で変わります。見積もりは無料です。税表記は確認中。</p>
-      </article>
-      <article class="fx free rv">
-        <span class="tagp" style="color:#fff;border-color:#fff">Free</span>
-        <h3 style="margin-top:10px">見積もり訪問</h3>
-        <div class="big">無料</div>
-        <p>その場で金額をご提示。納得できなければ、お断りいただけます。</p>
-      </article>
       <article class="fx ar rv">
         <span class="tagp">Area</span>
         <h3 style="margin-top:10px">対応エリア</h3>
         <div class="area"><span>大阪府</span><span>兵庫県</span><span>京都府</span><span>奈良県</span><span>滋賀県</span><span>和歌山県</span><span>三重県</span></div>
-        <p class="fine">市区町村ごとの対応は、確認後に掲載します。</p>
+        <p class="fine"><span class="nb">オールサポート大阪の</span><span class="nb">対応エリアです。</span><span class="nb">市区町村ごとの対応は、</span><span class="nb">確認後に</span><span class="nb">掲載します。</span></p>
       </article>
       <article class="fx tel rv">
-        <div><h3>まずは、お電話でもご相談ください。</h3><p>大阪支店｜FAX 06-6180-8520 ／ 受付時間は確認後に掲載</p></div>
+        <div><h3><span class="nb">まずは、</span><span class="nb">お電話でも</span><span class="nb">ご相談ください。</span></h3><p>本社｜受付 9:00〜20:00・年中無休</p></div>
         <a class="num" href="tel:0661808510">06-6180-8510</a>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ===== locations ===== -->
+<section class="sec service" id="locations">
+  <div class="wrap">
+    <span class="tagp rv">Locations</span>
+    <h2 class="h2 rv">大阪の本社と、<br><b>各地の拠点。</b></h2>
+    <div class="locs">
+      <article class="loc hq rv"><h3>本社（大阪）<span>本社</span></h3><p>〒536-0008<br>大阪市城東区関目1-9-24<br>TEL 06-6180-8510</p></article>
+      <article class="loc rv"><h3>兵庫<span>直営以外</span></h3><p>〒563-0035<br>大阪府池田市豊島南2-6-1</p></article>
+      <article class="loc rv"><h3>名古屋<span>区分確認中</span></h3><p>〒491-0024<br>愛知県一宮市富士3-10-1</p></article>
+      <article class="loc rv"><h3>横浜<span>直営以外</span></h3><p>〒224-0032<br>神奈川県横浜市都筑区茅ヶ崎中央62-20</p></article>
+      <article class="loc rv"><h3>東京<span>直営以外</span></h3><p>〒123-0856<br>東京都足立区本木西町10-18</p></article>
+      <article class="loc rv"><h3>静岡<span>直営以外</span></h3><p>〒422-8045<br>静岡県静岡市駿河区西島877-1</p></article>
+      <article class="loc rv"><h3>栃木<span>直営以外</span></h3><p>〒329-2752<br>栃木県那須塩原市三島2-119-3</p></article>
+      <article class="loc rv"><h3>オールサポート埼玉<span>直営</span></h3><p>〒343-0002<br>埼玉県越谷市平方1757-1</p></article>
+      <article class="loc rv"><h3>オールサポート福岡<span>直営</span></h3><p>〒832-0018<br>福岡県柳川市本船津町13</p></article>
+    </div>
+    <p class="fine"><span class="nb">直営以外の拠点の</span><span class="nb">運営会社名と表記は、</span><span class="nb">確認のうえ</span><span class="nb">掲載します。</span></p>
   </div>
 </section>
 
@@ -520,8 +519,8 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
     <div>
       <span class="tagp rv">About us</span>
       <h2 class="h2 rv">片付けの先にある、<br><b>「いい顔」</b>のために。</h2>
-      <p class="body rv">社名に込めた想いと、私たちが大切にしていることを、ここに載せます。</p>
-      <p class="note rv">※見本用の仮コピーです。社名の由来・理念は、社長のお言葉に差し替えます。</p>
+      <p class="body rv"><span class="nb">社名に込めた想いと、</span><span class="nb">私たちが</span><span class="nb">大切にしていることを、</span><span class="nb">ここに載せます。</span></p>
+      <p class="note rv"><span class="nb">※見本用の</span><span class="nb">仮コピーです。</span><span class="nb">社名の由来・理念は、</span><span class="nb">社長のお言葉に</span><span class="nb">差し替えます。</span></p>
       <svg class="smilearc rv" id="arc" viewBox="0 0 560 90" aria-hidden="true"><path pathLength="1" d="M 12 18 Q 280 108 548 18"/></svg>
       <a class="btn-o rv" href="#footer">私たちについて <i class="ci w">→</i></a>
     </div>
@@ -539,16 +538,16 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
   <div class="rc rv">
     <span class="tagp" style="color:#fff;border-color:rgba(255,255,255,.7)">Recruit</span>
     <h2 style="margin-top:14px">いい顔を、<b>いっしょに</b><br>増やしませんか。</h2>
-    <p>一緒に働く仲間を迎えるための、採用ページの枠です。募集職種・働き方・応募方法は、確認のうえ掲載します。</p>
+    <p><span class="nb">一緒に働く</span><span class="nb">仲間を迎えるための、</span><span class="nb">採用ページの枠です。</span><span class="nb">募集職種・働き方・</span><span class="nb">応募方法は、</span><span class="nb">確認のうえ</span><span class="nb">掲載します。</span></p>
     <a class="pill-w" href="#footer">採用情報はこちら <i class="ci">→</i></a>
-    <small>※人物写真はありません。掲載の同意が取れたスタッフ写真を、確認後に載せます。</small>
+    <small><span class="nb">※人物写真は</span><span class="nb">ありません。</span><span class="nb">掲載の同意が取れた</span><span class="nb">スタッフ写真を、</span><span class="nb">確認後に載せます。</span></small>
   </div>
 </section>
 
 <!-- ===== link tiles ===== -->
 <section class="links" aria-label="関連ページ">
   <a class="lk" href="#service" style="background-image:linear-gradient(135deg,#0b66d6,#7fc0ff)"><div><small>SERVICE</small><b>サービス一覧はこちら</b></div><i class="ci w">→</i></a>
-  <a class="lk" href="#about" style="background-image:url(assets/poster2.jpg)"><div><small>COMPANY</small><b>会社情報一覧はこちら</b></div><i class="ci w">→</i></a>
+  <a class="lk" href="#company" style="background-image:url(assets/poster2.jpg)"><div><small>COMPANY</small><b>会社概要はこちら</b></div><i class="ci w">→</i></a>
 </section>
 </main>
 
@@ -557,18 +556,18 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
     <div class="f-grid">
       <div class="f-info">
         <a class="logo" href="#top" style="color:#fff"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="14.5" cy="16" r="2.6" fill="#0b66d6"/><circle cx="25.5" cy="16" r="2.6" fill="#0b66d6"/><path d="M11 24 Q20 32.5 29 24" fill="none" stroke="#0b66d6" stroke-width="3" stroke-linecap="round"/></svg></span><span>GOOD FACE GROUP</span></a>
-        <p style="margin-top:16px">株式会社Good Face Group<br>大阪支店<br>〒536-0008 大阪市城東区関目1-9-24<br>TEL 06-6180-8510 ／ FAX 06-6180-8520</p>
+        <p style="margin-top:16px">株式会社Good Face Group<br>本社<br>〒536-0008 大阪市城東区関目1-9-24<br>TEL 06-6180-8510 ／ FAX 06-6180-8520<br>受付 9:00〜20:00・年中無休</p>
       </div>
       <div class="f-cols">
-        <div><h3>会社情報</h3><a href="#about">私たちについて</a><a href="#about">代表挨拶</a><a href="#about">企業理念</a><a href="#about">会社概要</a><a href="#about">拠点紹介</a></div>
-        <div><h3>サービス</h3><a href="#service">不用品回収・片付け</a><a href="#service">遺品整理・生前整理</a><a href="#service">特殊清掃</a><a href="#service">法人サービス</a></div>
-        <div><h3>ニュース</h3><a href="#news">お知らせ一覧</a><a href="#service">料金の目安</a><a href="#service">対応エリア</a></div>
-        <div><h3>採用情報</h3><a href="#recruit">採用情報</a><a href="#recruit">働く環境・制度</a><a href="#recruit">募集職種</a><a href="#recruit">エントリー</a></div>
+        <div><h3>会社情報</h3><a href="#company">会社概要</a><a href="#about">私たちについて</a></div>
+        <div><h3>事業内容</h3><a href="#service">不用品回収・片付け</a><a href="#service">遺品整理・生前整理</a><a href="#service">特殊清掃</a><a href="#service">法人サービス</a></div>
+        <div><h3>拠点紹介</h3><a href="#locations">拠点一覧</a></div>
+        <div><h3>採用情報</h3><a href="#recruit">採用情報</a></div>
       </div>
     </div>
     <div class="wide"><a href="tel:0661808510"><i>☎</i>お電話でのお問い合わせ</a><a href="#footer"><i>→</i>お問い合わせフォーム（制作時に設置）</a></div>
     <div class="giant2" aria-hidden="true">Good Face Group</div>
-    <p class="ai">これは、株式会社Good Face Groupさま向けのコーポレートサイト「トップページ見本」です（marks-house.jpの構成と、goodpatch.comの見せ方を掛け合わせた版）。画像・映像はAI生成のイメージで、実際の作業風景ではありません。ロゴ・文章・写真は、確認のうえ差し替えます。</p>
+    <p class="ai"><span class="nb">これは、</span><span class="nb">株式会社Good Face Groupさま向けの</span><span class="nb">コーポレートサイト</span><span class="nb">「トップページ見本」です</span><span class="nb">（marks-house.jpの構成と、</span><span class="nb">goodpatch.comの</span><span class="nb">見せ方を</span><span class="nb">掛け合わせた版）。</span><span class="nb">画像・映像は</span><span class="nb">AI生成のイメージで、</span><span class="nb">実際の作業風景では</span><span class="nb">ありません。</span><span class="nb">ロゴ・文章・写真は、</span><span class="nb">確認のうえ</span><span class="nb">差し替えます。</span></p>
   </div>
   <div class="bar"><div class="wrap"><span>サイトマップ → ／ プライバシーポリシー →（制作時に作成）</span><button class="mo2" type="button" data-motion aria-pressed="false">モーション <i>❚❚</i></button><span>© Good Face Group Co., Ltd. ALL RIGHTS RESERVED.</span></div></div>
 </footer>
@@ -668,16 +667,16 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
 
   /* ----- card slider ----- */
   var phs=[].slice.call(document.querySelectorAll('.circ .ph')), dots=[].slice.call(document.querySelectorAll('.dl i'));
-  var T3=[['ご家族の想いに、寄り添う整理','残す物と手放す物を、ご家族のペースで。遠方のご家族からのご相談にも対応します。'],
-          ['お困りごとを、ひとつの窓口で','不用品の回収から丸ごとの片付けまで。見積もり訪問は無料で、その場で金額をご提示します。'],
-          ['店舗・オフィスのお困りごとにも','片付けや原状回復、リフォーム・解体まで。法人のご相談も、お問い合わせください。']];
+  var T3=[['<span class="nb">ご家族の想いに、</span><span class="nb">寄り添う整理</span>','<span class="nb">残す物と</span><span class="nb">手放す物を、</span><span class="nb">ご家族の</span><span class="nb">お気持ちを</span><span class="nb">伺いながら</span><span class="nb">整理します。</span>'],
+          ['<span class="nb">お困りごとを、</span><span class="nb">ひとつの窓口で</span>','<span class="nb">不用品の回収から</span><span class="nb">丸ごとの片付けまで。</span><span class="nb">見積もり訪問は</span><span class="nb">無料で、</span><span class="nb">その場で</span><span class="nb">金額をご提示します。</span>'],
+          ['<span class="nb">店舗・オフィスの</span><span class="nb">お困りごとにも</span>','<span class="nb">片付けや原状回復、</span><span class="nb">リフォーム・解体まで。</span><span class="nb">法人のご相談も、</span><span class="nb">お問い合わせください。</span>']];
   var cur=0, playing=true, timer=null;
   function show(k){
     cur=(k+phs.length)%phs.length;
     phs.forEach(function(p,j){p.classList.toggle('on',j===cur);});
     dots.forEach(function(d,j){d.classList.toggle('on',j===cur);});
-    document.getElementById('sTitle').textContent=T3[cur][0];
-    document.getElementById('sText').textContent=T3[cur][1];
+    document.getElementById('sTitle').innerHTML=T3[cur][0];
+    document.getElementById('sText').innerHTML=T3[cur][1];
     document.getElementById('sNo').textContent='0'+(cur+1)+' / 03';
   }
   function start(){ clearInterval(timer); timer=setInterval(function(){ if(playing&&!motionOff&&!hidden()) show(cur+1); },5500); }
@@ -688,31 +687,6 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
   pb.addEventListener('click',function(){
     playing=!playing; pb.textContent=playing?'❚❚':'▶';
     pb.setAttribute('aria-label',playing?'自動切り替えを停止':'自動切り替えを再開');
-  });
-
-  /* ----- news arrows ----- */
-  var nt=document.getElementById('nTrack');
-  function nstep(d){ nt.scrollBy({left:d*(nt.querySelector('.nc').offsetWidth+14),behavior:hidden()?'auto':'smooth'}); }
-  document.getElementById('nPrev').addEventListener('click',function(){nstep(-1)});
-  document.getElementById('nNext').addEventListener('click',function(){nstep(1)});
-
-  /* ----- price guide (public package prices on the existing site) ----- */
-  var PR=[['お手軽パック','9,680円〜'],['軽トラショートパック〜1tトラックパック','17,380円〜38,280円'],['軽トラパック','21,780円〜'],['2tトラックパック','65,780円〜'],['2tトラック以上（要相談）','88,000円〜']];
-  var opts=[].slice.call(document.querySelectorAll('.opt'));
-  opts.forEach(function(o){ o.addEventListener('click',function(){
-    opts.forEach(function(x){x.setAttribute('aria-pressed',x===o);});
-    var r=PR[+o.dataset.k]; document.getElementById('rName').textContent=r[0]; document.getElementById('rPrice').textContent=r[1];
-  });});
-
-  /* ----- navi chips -> service card ----- */
-  var wks=[].slice.call(document.querySelectorAll('.wk'));
-  [].forEach.call(document.querySelectorAll('.chip'),function(ch){
-    ch.addEventListener('click',function(){
-      var k=ch.dataset.key, c=wks.filter(function(x){return x.dataset.key===k})[0];
-      wks.forEach(function(s){s.classList.toggle('hl',s===c);});
-      var top=c.getBoundingClientRect().top+window.scrollY-110;
-      window.scrollTo({top:top,behavior:hidden()?'auto':'smooth'});
-    });
   });
 
   /* ----- reveal ----- */
