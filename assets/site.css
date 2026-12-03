@@ -384,3 +384,7 @@ html.js .ph-hd .en{animation:slidein 1.1s var(--ease) both}
 @media (max-width:999px){.hd .burger{width:56px}.hd .sq{width:88px;font-size:12.5px}}
 @media (max-width:359px){.hd{padding-left:10px}.hd .sq{width:72px;font-size:11px}.hd .burger{width:48px}}
 @media (min-width:1000px) and (max-width:1199px){.hd .logo img{width:100%;max-width:240px}.main{gap:18px;font-size:14px}}
+
+/* 対応エリア 地方ごと */
+.area-h{font-size:13px;color:var(--blue);margin-top:16px}
+.area-h + .area{margin-top:6px}
